@@ -1,6 +1,6 @@
 # k-datafile-rdf
 
-K1933 · 资源描述图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1933 · 资源描述图 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RDF 资源描述三元组图有界广度优先遍历器，按谓词过滤并防止图环死循环，统计从起始主体可达的资源数。
 
@@ -11,7 +11,7 @@ RDF 资源描述三元组图有界广度优先遍历器，按谓词过滤并防�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_rdf;`：
 
 ```sh
-k add kense-labs/k-datafile-rdf --version "^0.1.0"
+k add kense-labs/k-datafile-rdf --version "^0.1.1"
 k lock
 k audit
 ```

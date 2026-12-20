@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `48b6d65fbdb4c18a31317474dc5bf04c0f894fe5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4b7bda810ced0c574dd84ec5fa41f29e1c8536a4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RDF 资源描述三元组图有界广度优先遍历器，按谓词过滤并防止图环死循环，统计从起始主体可达的资源数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 9 个，为假的有 7 个。
 - 输入边界为起始节点、谓词过滤与有环三元组图共 16 组 RDF 图遍历验证。
-- 契约文件 SHA-256 为 `2fa145c013ff40b1df48740564889e96dbe3384a4799c1b2a681ac7600d9aee1`。
+- 契约文件 SHA-256 为 `2e11b9fd9d199c04101299b2ab5bcc284c592af1786a186850b637afa824ea47`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if !core::seen(vis[..], vcnt, nxt) {` 改为 `        if true {` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if !datafile_rdf_core::seen(vis[..], vcnt, nxt) {` 改为 `        if true {` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
