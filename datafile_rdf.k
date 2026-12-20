@@ -1,7 +1,7 @@
 namespace datafile_rdf;
 
 import std;
-import .internal.core;
+import .internal.datafile_rdf_core;
 
 struct RdfGraph {
     count: i64     = 0,
@@ -43,7 +43,7 @@ fn traverse_graph(g: RdfGraph&, start_node: i64, pred_filter: i64) -> TraverseRe
         for i in 0..g.count {
             if g.subj[i] == cur && (pred_filter == 0 || g.pred[i] == pred_filter) {
                 let nxt = g.obj[i];
-                if !core::seen(vis[..], vcnt, nxt) {
+                if !datafile_rdf_core::seen(vis[..], vcnt, nxt) {
                     if vcnt < 16 {
                         vis[vcnt] = nxt;
                         vcnt += 1;

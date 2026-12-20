@@ -2,7 +2,7 @@
   "scope": "RDF 资源描述三元组图有界广度优先遍历器，按谓词过滤并防止图环死循环，统计从起始主体可达的资源数。",
   "domain": "起始节点、谓词过滤与有环三元组图共 16 组 RDF 图遍历验证。",
   "mutant": [
-    "        if !core::seen(vis[..], vcnt, nxt) {",
+    "        if !datafile_rdf_core::seen(vis[..], vcnt, nxt) {",
     "        if true {"
   ]
 }
