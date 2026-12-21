@@ -16,20 +16,21 @@ struct TraverseResult {
     reachable_nodes: i64  = 0,
 }
 
-fn rdf_diagnostic(rc: i64) -> const u8[:] {
+inline fn rdf_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid_rdf_start_or_predicate";
 }
 
-fn add_triple(g: RdfGraph&, s: i64, p: i64, o: i64) -> bool {
+inline fn add_triple(g: RdfGraph&, s: i64, p: i64, o: i64) -> bool {
     if s <= 0 || p <= 0 || o <= 0 || g.count >= 16 { return false; }
     let i = g.count;
-    g.subj[i] = s; g.pred[i] = p; g.obj[i] = o;
+    let ii = i & 15;
+    g.subj[ii] = s; g.pred[ii] = p; g.obj[ii] = o;
     g.count = i + 1;
     return true;
 }
 
-fn traverse_graph(g: RdfGraph&, start_node: i64, pred_filter: i64) -> TraverseResult {
+inline fn traverse_graph(g: RdfGraph&, start_node: i64, pred_filter: i64) -> TraverseResult {
     if start_node <= 0 || pred_filter < 0 {
         return TraverseResult { ok: false, rc: 1, .. };
     }
@@ -40,7 +41,8 @@ fn traverse_graph(g: RdfGraph&, start_node: i64, pred_filter: i64) -> TraverseRe
     while head < vcnt && vcnt < 16 {
         let cur = vis[head];
         head += 1;
-        for i in 0..g.count {
+        for i in 0..16 {
+            if i >= g.count { break; }
             if g.subj[i] == cur && (pred_filter == 0 || g.pred[i] == pred_filter) {
                 let nxt = g.obj[i];
                 if !datafile_rdf_core::seen(vis[..], vcnt, nxt) {
